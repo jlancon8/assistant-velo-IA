@@ -8,7 +8,7 @@ Télécharger les données depuis Paris Data :
 
 https://opendata.paris.fr/explore/dataset/comptage-velo-historique-donnees-compteurs/information/
 
-Télécharger les fichiers CSV compressés `donnees-compteurs` des années 2016 à 2025, puis les placer dans data le dossier `data/`.
+Télécharger les fichiers CSV compressés `donnees-compteurs` des années 2016 à 2025, puis les placer dans le dossier `data/`.
 
 Les fichiers `donnees-sites-comptage` ne sont pas nécessaires.
 
@@ -40,7 +40,33 @@ Ollama doit être installé et actif pour permettre à l'application de communiq
 
 Aucune clé API n'est nécessaire : le modèle fonctionne localement sur l'ordinateur.
 
-### 3. Dépendances Python
+### 3. Environnement virtuel et dépendances Python
+
+Créer un environnement virtuel à la racine du projet :
+
+```bash
+python -m venv .venv
+```
+
+Activer l'environnement virtuel :
+
+**Windows (PowerShell) :**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Windows (CMD) :**
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+**Linux / macOS :**
+
+```bash
+source .venv/bin/activate
+```
 
 Installer les dépendances du projet :
 
@@ -50,8 +76,8 @@ pip install -r requirements.txt
 
 ### 4. Lancement de l'application
 
+Vérifier que l'environnement virtuel est activé, puis lancer :
+
 ```bash
 streamlit run app.py
 ```
-
-*
