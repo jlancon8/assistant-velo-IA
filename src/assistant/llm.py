@@ -1,13 +1,17 @@
 
 import ollama
+from datetime import date, timedelta
 
 from src.assistant.tools import (
     predict_bike_count,
     get_weather,
-    get_public_holidays
+    get_public_holidays,
+    find_counter,
 )
 
 MODEL = "ministral-3:3b"
+MAX_TOURS = 5  # évite une boucle infinie si le LLM insiste
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 # Déclaration des outils accessibles au LLM
 tools = [
@@ -61,88 +65,146 @@ tools = [
             }
         }
     }
-]
-
-# Association entre les noms des outils et les fonctions Python
-available_functions = {
-    "predict_bike_count": predict_bike_count,
-    "get_weather": get_weather,
-    "get_public_holidays": get_public_holidays
+,
+{
+    "type": "function",
+    "function": {
+        "name": "find_counter",
+        "description": "Trouver l'identifiant du compteur vélo situé dans une rue ou un boulevard de Paris.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "street_name": {
+                    "type": "string",
+                    "description": "Nom de la rue, ex. 'Sébastopol'"
+                }
+            },
+            "required": ["street_name"]
+        }
+    }
 }
 
 
-def ask_llm(message: str):
 
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "Tu es un assistant spécialisé dans les déplacements "
-                "à vélo à Paris. Réponds toujours en français. "
-                "Utilise les outils disponibles lorsque la question "
-                "nécessite une prédiction, une météo ou une information "
-                "sur les jours fériés. N'invente jamais les résultats "
-                "des outils."
-            )
-        },
-        {
-            "role": "user",
-            "content": message
-        }
-    ]
+]
 
-    # Premier appel : le LLM analyse la question
-    response = ollama.chat(
-        model=MODEL,
-        messages=messages,
-        tools=tools
+
+
+available_functions = {
+    "predict_bike_count": predict_bike_count,
+    "get_weather": get_weather,
+    "get_public_holidays": get_public_holidays,
+    "find_counter": find_counter,
+}
+
+
+def build_system_prompt() -> str:
+    today = date.today()
+    calendrier = "\n".join(
+        f"- {JOURS[d.weekday()]} : {d.isoformat()}"
+        for d in (today + timedelta(days=i) for i in range(14))
+    )
+    return (
+        "Tu es un assistant spécialisé dans les déplacements à vélo à Paris. "
+        "Réponds toujours en français.\n"
+        f"Aujourd'hui : {JOURS[today.weekday()]} {today.isoformat()}.\n"
+        "Calendrier des 14 prochains jours (utilise ces dates exactes, "
+        "ne calcule jamais une date toi-même) :\n"
+        f"{calendrier}\n\n"
+        "Règles :\n"
+        "- Pour trouver un compteur à partir d'une rue, appelle find_counter.\n"
+        "- Pour toute question sur le nombre de cyclistes, appelle TOUJOURS "
+        "predict_bike_count, get_weather ET get_public_holidays, puis "
+        "justifie la prévision avec la météo et le calendrier.\n"
+        "- N'invente jamais un identifiant de compteur ni un résultat d'outil."
+        "- Ta réponse doit citer le predicted_count renvoyé par predict_bike_count. "
+"Ne donne jamais un nombre qui ne vient pas d'un outil.\n"
     )
 
-    # Boucle pour exécuter les outils demandés
-    while response.message.tool_calls:
 
-        messages.append(response.message)
 
-        for tool_call in response.message.tool_calls:
+def ask_llm(message: str):
+    messages = [
+        {"role": "system", "content": build_system_prompt()},
+        {"role": "user", "content": message},
+    ]
+    tool_log = []
 
-            function_name = tool_call.function.name
-            function_args = tool_call.function.arguments
-
-            print(f"Outil appelé : {function_name}")
-            print(f"Arguments : {function_args}")
-
-            function = available_functions.get(function_name)
-
-            if function is None:
-                result = {"error": "Outil inconnu"}
-            else:
-                try:
-                    result = function(**function_args)
-                except Exception as error:
-                    result = {"error": str(error)}
-
-            # Retourner le résultat de l'outil au LLM
-            messages.append({
-                "role": "tool",
-                "content": str(result)
-            })
-
-        # Le LLM analyse le résultat et formule sa réponse
-        response = ollama.chat(
+    def chat():
+        return ollama.chat(
             model=MODEL,
             messages=messages,
-            tools=tools
+            tools=tools,
+            options={"temperature": 0},
         )
 
-    return response.message.content
+    response = chat()
+    tours = 0
+    relances = 0
+
+    while tours < MAX_TOURS:
+        if response.message.tool_calls:
+            tours += 1
+            messages.append(response.message)
+
+            for tool_call in response.message.tool_calls:
+                name = tool_call.function.name
+                args = dict(tool_call.function.arguments)
+
+                function = available_functions.get(name)
+                if function is None:
+                    result = {"error": "Outil inconnu"}
+                else:
+                    try:
+                        result = function(**args)
+                    except Exception as error:
+                        result = {"error": str(error)}
+
+                tool_log.append({"tool": name, "arguments": args, "result": result})
+                messages.append({
+                    "role": "tool",
+                    "tool_name": name,
+                    "content": str(result),
+                })
+
+            response = chat()
+            continue
+
+        # Le LLM veut conclure : on vérifie qu'il n'a pas oublié la prévision
+        appeles = {c["tool"] for c in tool_log}
+        if (
+            "find_counter" in appeles
+            and "predict_bike_count" not in appeles
+            and relances < 2
+        ):
+            relances += 1
+            messages.append(response.message)
+            messages.append({
+                "role": "user",
+                "content": (
+                    "Tu n'as pas appelé predict_bike_count. Appelle-le "
+                    "maintenant avec le counter_id trouvé, puis base ta "
+                    "réponse sur son résultat."
+                ),
+            })
+            response = chat()
+            continue
+
+        break
+
+    return response.message.content, tool_log
+
+
 
 
 if __name__ == "__main__":
+    question = "Combien de cyclistes passeront samedi boulevard de Sébastopol ?"
 
-    question = (
-        "Combien de vélos sont prévus le 1er mai 2026 "
-        "sur le compteur 1001 ? Vérifie aussi si c'est un jour férié."
-    )
+    print("Question :", question)
+    answer, calls = ask_llm(question)
 
-    print("\nQuestion :", question)
-    print("\nRéponse :", ask_llm(question))
+    print("\nOutils appelés :")
+    for call in calls:
+        print(f"- {call['tool']}({call['arguments']}) -> {call['result']}")
+
+    print("\nRéponse :", answer)

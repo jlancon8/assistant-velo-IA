@@ -105,3 +105,25 @@ def get_public_holidays(date_prevision: str):
 
     except requests.RequestException as error:
         return {"error": f"Erreur lors de l'appel jours fériés : {error}"}
+
+
+# Table PROVISOIRE : identifiants fictifs, à remplacer par les vrais compteurs des CSV
+COUNTERS = {
+    "100001": "Boulevard de Sébastopol (exemple)",
+    "100002": "Quai d'Orsay (exemple)",
+}
+
+
+def find_counter(street_name: str):
+    """Cherche un compteur vélo dont le nom contient le nom de rue donné."""
+    query = street_name.lower()
+    matches = [
+        {"counter_id": cid, "name": name}
+        for cid, name in COUNTERS.items()
+        if query in name.lower()
+    ]
+    if not matches:
+        return {"error": f"Aucun compteur trouvé pour « {street_name} »"}
+    return {"matches": matches}
+
+
