@@ -1,0 +1,10 @@
+[
+  {"question": "Faut-il s'attendre à beaucoup de vélos mercredi quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 2, "street": "Orsay"},
+  {"question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date_offset": 5, "street": "Sébastopol"},
+  {"question": "Va-t-il pleuvoir jeudi à Paris ?", "expected_tools": ["get_weather"], "weekday": 3},
+  {"question": "Quelle météo après-demain ?", "expected_tools": ["get_weather"], "date_offset": 2},
+  {"question": "Le 14 juillet 2027 est-il un jour férié ?", "expected_tools": ["get_public_holidays"], "date": "2027-07-14"},
+  {"question": "Y a-t-il un jour férié le 8 mai 2027 ?", "expected_tools": ["get_public_holidays"], "date": "2027-05-08"},
+  {"question": "Combien de cyclistes demain rue de la Paix ?", "expected_tools": ["find_counter"], "street": "Paix"},
+  {"question": "Raconte-moi une blague.", "expected_tools": []}
+]

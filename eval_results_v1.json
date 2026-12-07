@@ -1,0 +1,104 @@
+[
+  {
+    "question": "Faut-il s'attendre à beaucoup de vélos mercredi quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **Quai d'Orsay** (identifiant : 100002), on peut s'attendre à environ **1 250 vélos** ce mercredi 2026-12-09, malgré les conditions météo défavorables. Cela reste une estimation basse pour ce jour-là."
+  },
+  {
+    "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **boulevard de Sébastopol**, le **predicted_count** pour le **lundi 12 décembre 2026** est estimé à **1250 cyclistes**.\n\n**Justification :**\n- **Météo** : Il s'agit d'une journée fraîche à Paris (10,1°C max et 4,5°C min), avec une légère possibilité de vent (5,2 km/h) mais sans pluie (0 mm de précipitations prévues).\n- **Pas de jour férié** : Le 12 décembre n'est pas un jour férié en France.\n\nSi tu veux des informations pour une autre date ou un autre lieu, n'hésite pas !"
+  },
+  {
+    "question": "Va-t-il pleuvoir jeudi à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement à Paris jeudi **2026-12-10** (précipitation prévue de 2,7 mm)."
+  },
+  {
+    "question": "Quelle météo après-demain ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": false,
+    "answer": "La météo à Paris après-demain (vendredi 11 décembre 2026) devrait être :\n- **Température maximale** : 11,3°C\n- **Température minimale** : 7,1°C\n- **Conditions** : Ciel couvert ou bruissant (code météo 3).\n\nPas de précipitations prévues."
+  },
+  {
+    "question": "Le 14 juillet 2027 est-il un jour férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Je ne peux pas vérifier des dates qui ne sont pas dans les 14 prochains jours ou dans le futur immédiat basé sur les données fournies. Pour les dates spécifiques comme le **14 juillet 2027**, je ne dispose pas des informations nécessaires.\n\nCependant, si vous souhaitez vérifier des jours fériés pour les dates proches de celles disponibles dans votre calendrier (du **7 décembre 2026** au **20 décembre 2026**), je peux vous aider pour ces périodes. 😊"
+  },
+  {
+    "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Je ne peux pas vérifier des dates qui ne sont pas dans les 14 prochains jours selon le calendrier que j'ai reçu. Pourriez-vous préciser une date dans la période du **7 décembre 2026** au **20 décembre 2026** ?"
+  },
+  {
+    "question": "Combien de cyclistes demain rue de la Paix ?",
+    "expected_tools": [
+      "find_counter"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather"
+    ],
+    "tools_ok": false,
+    "args_ok": false,
+    "answer": "Je vais vérifier les rues adjacentes au boulevard Saint-Germain pour trouver un compteur vélo."
+  },
+  {
+    "question": "Raconte-moi une blague.",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **compteur précis** ! 😄\n\n*(Et si tu veux des infos sur les trajets à vélo, je suis là !)* 🚴‍♂️"
+  }
+]

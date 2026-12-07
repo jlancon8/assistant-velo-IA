@@ -1,4 +1,3 @@
-
 import ollama
 from datetime import date, timedelta
 
@@ -12,6 +11,7 @@ from src.assistant.tools import (
 MODEL = "ministral-3:3b"
 MAX_TOURS = 5  # évite une boucle infinie si le LLM insiste
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
 
 # Déclaration des outils accessibles au LLM
 tools = [
@@ -64,30 +64,25 @@ tools = [
                 "required": ["date_prevision"]
             }
         }
-    }
-,
-{
-    "type": "function",
-    "function": {
-        "name": "find_counter",
-        "description": "Trouver l'identifiant du compteur vélo situé dans une rue ou un boulevard de Paris.",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "street_name": {
-                    "type": "string",
-                    "description": "Nom de la rue, ex. 'Sébastopol'"
-                }
-            },
-            "required": ["street_name"]
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "find_counter",
+            "description": "Trouver l'identifiant du compteur vélo situé dans une rue ou un boulevard de Paris.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "street_name": {
+                        "type": "string",
+                        "description": "Nom de la rue, ex. 'Sébastopol'"
+                    }
+                },
+                "required": ["street_name"]
+            }
         }
     }
-}
-
-
-
 ]
-
 
 
 available_functions = {
@@ -98,13 +93,32 @@ available_functions = {
 }
 
 
-def build_system_prompt() -> str:
+def build_system_prompt(version: str = "v3") -> str:
+    """
+    v1 : calendrier sans étiquettes, règles de base
+    v2 : v1 + 4 règles supplémentaires + étiquettes aujourd'hui/demain/après-demain
+    v3 : v2 + étiquettes « dans N jours » sur tout le calendrier
+    """
     today = date.today()
+    jours = [today + timedelta(days=n) for n in range(14)]
+
+    def label(n: int) -> str:
+        if version == "v1":
+            return ""
+        if n == 0:
+            return " (aujourd'hui)"
+        if n == 1:
+            return " (demain)"
+        if n == 2:
+            return " (après-demain)"
+        return f" (dans {n} jours)" if version == "v3" else ""
+
     calendrier = "\n".join(
-        f"- {JOURS[d.weekday()]} : {d.isoformat()}"
-        for d in (today + timedelta(days=i) for i in range(14))
+        f"- {JOURS[d.weekday()]} : {d.isoformat()}{label(n)}"
+        for n, d in enumerate(jours)
     )
-    return (
+
+    prompt = (
         "Tu es un assistant spécialisé dans les déplacements à vélo à Paris. "
         "Réponds toujours en français.\n"
         f"Aujourd'hui : {JOURS[today.weekday()]} {today.isoformat()}.\n"
@@ -116,16 +130,30 @@ def build_system_prompt() -> str:
         "- Pour toute question sur le nombre de cyclistes, appelle TOUJOURS "
         "predict_bike_count, get_weather ET get_public_holidays, puis "
         "justifie la prévision avec la météo et le calendrier.\n"
-        "- N'invente jamais un identifiant de compteur ni un résultat d'outil."
-        "- Ta réponse doit citer le predicted_count renvoyé par predict_bike_count. "
-"Ne donne jamais un nombre qui ne vient pas d'un outil.\n"
+        "- N'invente jamais un identifiant de compteur ni un résultat d'outil.\n"
+        "- Ta réponse doit citer le predicted_count renvoyé par "
+        "predict_bike_count. Ne donne jamais un nombre qui ne vient pas "
+        "d'un outil.\n"
     )
 
+    if version in ("v2", "v3"):
+        prompt += (
+            "- Si find_counter ne trouve aucun compteur, dis-le à "
+            "l'utilisateur sans essayer d'autres rues.\n"
+            "- Si on te demande si une date est un jour férié, appelle "
+            "TOUJOURS get_public_holidays, même si tu crois connaître la "
+            "réponse.\n"
+            "- Si on te demande la météo, appelle TOUJOURS get_weather.\n"
+            "- Pour une date absolue (ex. 1er janvier 2027), convertis-la "
+            "en YYYY-MM-DD.\n"
+        )
+
+    return prompt
 
 
-def ask_llm(message: str):
+def ask_llm(message: str, prompt_version: str = "v3"):
     messages = [
-        {"role": "system", "content": build_system_prompt()},
+        {"role": "system", "content": build_system_prompt(prompt_version)},
         {"role": "user", "content": message},
     ]
     tool_log = []
@@ -193,8 +221,6 @@ def ask_llm(message: str):
         break
 
     return response.message.content, tool_log
-
-
 
 
 if __name__ == "__main__":
