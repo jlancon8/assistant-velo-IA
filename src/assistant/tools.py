@@ -1,7 +1,7 @@
 import unicodedata
 from datetime import date
 from pathlib import Path
-
+from src.prediction.predict import predict_daily
 import pandas as pd
 import requests
 
@@ -13,16 +13,23 @@ PARIS_LONGITUDE = 2.3522
 COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
 
 
+
+
+
 def predict_bike_count(date_prevision: str, counter_id: str):
-    """
-    Fonction temporaire.
-    Elle sera remplacée par le modèle de prédiction du binôme.
-    """
+    """Prévision du nombre de cyclistes sur la journée (modèle entraîné)."""
+    meteo = get_weather(date_prevision)
+    try:
+        result = predict_daily(date_prevision, counter_id, meteo)
+    except Exception as error:
+        return {"error": f"Prévision impossible : {error}"}
+
     return {
         "date": date_prevision,
         "counter_id": counter_id,
-        "predicted_count": 1250,
-        "source": "valeur fictive"
+        "predicted_count": result["valeur"],
+        "model": result["nom"],
+        "unit": "nombre de cyclistes sur la journée entière",
     }
 
 
