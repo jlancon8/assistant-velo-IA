@@ -1,0 +1,17 @@
+[
+  {"question": "Combien de cyclistes passeront samedi boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 5, "street": "Sébastopol"},
+  {"question": "Y aura-t-il du monde à vélo quai d'Orsay demain ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date_offset": 1, "street": "Orsay"},
+  {"question": "Combien de vélos dimanche sur le boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 6, "street": "Sébastopol"},
+  {"question": "Prévision du trafic vélo après-demain quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date_offset": 2, "street": "Orsay"},
+  {"question": "Combien de cyclistes vendredi quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 4, "street": "Orsay"},
+  {"question": "Trafic vélo prévu dans 3 jours boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date_offset": 3, "street": "Sébastopol"},
+  {"question": "Combien de cyclistes le 25 décembre 2026 boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date": "2026-12-25", "street": "Sébastopol"},
+  {"question": "Combien de vélos le 1er janvier 2027 quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date": "2027-01-01", "street": "Orsay"},
+  {"question": "Quel temps fera-t-il demain à Paris ?", "expected_tools": ["get_weather"], "date_offset": 1},
+  {"question": "Quelle météo samedi à Paris ?", "expected_tools": ["get_weather"], "weekday": 5},
+  {"question": "Est-ce que le 25 décembre 2026 est un jour férié ?", "expected_tools": ["get_public_holidays"], "date": "2026-12-25"},
+  {"question": "Le 1er janvier 2027 est-il férié ?", "expected_tools": ["get_public_holidays"], "date": "2027-01-01"},
+  {"question": "Bonjour, que peux-tu faire pour moi ?", "expected_tools": []},
+  {"question": "Quelle est la capitale de la France ?", "expected_tools": []},
+  {"question": "Donne-moi une recette de crêpes.", "expected_tools": []}
+]
