@@ -1,0 +1,104 @@
+[
+  {
+    "question": "Faut-il s'attendre à beaucoup de vélos mercredi quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **Quai d'Orsay** (identifiant : 100002), on peut s'attendre à environ **1 250 vélos** mercredi 2026-12-09, malgré les conditions météo défavorables. Cela reste une prévision modérée pour cette date."
+  },
+  {
+    "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **Boulevard de Sébastopol**, le **prédit_count** pour le **13 décembre 2026** est de **1250 cyclistes**.\n\n**Justification :**\n- **Météo** : Il s'agit d'une journée avec une température maximale de 11,9°C et minimale de 8,8°C, sans risque de pluie (0 mm de précipitations prévus). Les conditions semblent favorables pour les déplacements à vélo.\n- **Pas de jour férié** : Le 13 décembre n'est pas un jour férié à Paris."
+  },
+  {
+    "question": "Va-t-il pleuvoir jeudi à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement à Paris jeudi **2026-12-10** (précipitation prévue de 1,8 mm)."
+  },
+  {
+    "question": "Quelle météo après-demain ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": false,
+    "answer": "La météo à Paris après-demain (samedi 12 décembre 2026) sera :\n- **Température maximale** : 9,1°C\n- **Température minimale** : 6,8°C\n- **Précipitations** : 1,2 mm (il pourrait pleuvoir légèrement).\n- **Vent** : jusqu'à 10,4 km/h.\n\nLe code météo indique des **coupes de pluie** (code 55). Il est conseillé de vérifier les conditions avant de sortir à vélo. Souhaitez-vous connaître un compteur vélo près de chez vous pour ce jour-là ?"
+  },
+  {
+    "question": "Le 14 juillet 2027 est-il un jour férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Je ne peux pas vérifier des dates en dehors du calendrier des 14 prochains jours que vous avez fournis (du **2026-12-08** au **2026-12-21**). Le **14 juillet 2027** n'est pas inclus dans ces données.\n\nCependant, si vous souhaitez vérifier des jours fériés pour une autre période ou une autre date précise, je ne peux pas le faire directement. Vous pouvez consulter une source officielle comme le site du gouvernement français pour obtenir cette information."
+  },
+  {
+    "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Je ne peux pas accéder à des informations sur des dates futures comme le **8 mai 2027**. Cependant, je peux vérifier si le **8 décembre 2026** (aujourd'hui) ou les dates futures dans votre liste correspond à un jour férié en France.\n\nSouhaitez-vous que je vérifie pour une date précise parmi les 14 prochains jours ? 😊"
+  },
+  {
+    "question": "Combien de cyclistes demain rue de la Paix ?",
+    "expected_tools": [
+      "find_counter"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather"
+    ],
+    "tools_ok": false,
+    "args_ok": false,
+    "answer": "Je vais essayer une autre rue avec un compteur connu, comme **Rue de l'Université** ou **Rue Saint-Maur**.\n\nJe vais vérifier ces options maintenant."
+  },
+  {
+    "question": "Raconte-moi une blague.",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **compteur fiable** ! 😄\n\n*(Et si tu veux des infos sur les trajets à vélo, je suis là !)* 🚴‍♂️"
+  }
+]

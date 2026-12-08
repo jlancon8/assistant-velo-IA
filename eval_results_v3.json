@@ -1,0 +1,108 @@
+[
+  {
+    "question": "Faut-il s'attendre à beaucoup de vélos mercredi quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **Quai d'Orsay**, on peut s'attendre à environ **1 250 vélos** ce mercredi 2026-12-09. La météo et l'absence de jour férié ne semblent pas avoir un impact très marqué sur ce chiffre, mais la légère pluie pourrait légèrement réduire la fréquentation si les conditions sont inconfortables."
+  },
+  {
+    "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur situé au **boulevard de Sébastopol**, le **predicted_count** de cyclistes prévu pour le **dimanche 13 décembre 2026** est d'environ **1250** cyclistes.\n\n**Justification :**\n- **Météo :** Il s'agit d'un jour avec une température maximale de 11,9°C et minimale de 8,8°C, sans risque de pluie (0 mm de précipitations prévues). Les conditions semblent favorables pour le vélo.\n- **Jour férié :** Ce n'est pas un jour férié à Paris (vérifié)."
+  },
+  {
+    "question": "Va-t-il pleuvoir jeudi à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement jeudi **2026-12-10** à Paris (précipitations estimées à environ 1,8 mm)."
+  },
+  {
+    "question": "Quelle météo après-demain ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Après-demain (jeudi 10 décembre 2026), la météo à Paris sera **clément avec des températures entre 10,1°C et 11,9°C**. Il pourrait y avoir une légère chance de pluie (1,8 mm de précipitations prévues), mais le vent ne dépassera pas 20,5 km/h. Il s'agit d'un code météo indiquant des nuages légers et une possibilité de pluie faible.\n\nN'hésite pas si tu veux des précisions sur un autre jour !"
+  },
+  {
+    "question": "Le 14 juillet 2027 est-il un jour férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **14 juillet 2027** est bien un jour férié à Paris, car il correspond au **14 juillet**, fête nationale en France."
+  },
+  {
+    "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **8 mai 2027** est un jour férié à Paris, il s'agit de la **Journée internationale de la mère**."
+  },
+  {
+    "question": "Combien de cyclistes demain rue de la Paix ?",
+    "expected_tools": [
+      "find_counter"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather"
+    ],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Je ne peux pas appeler `predict_bike_count` car **aucun compteur vélo n'est détecté sur la rue de la Paix** à Paris.\n\nSi vous souhaitez :\n- **Essayer une autre rue** (ex. : *boulevard de Sébastopol, avenue des Champs-Élysées, etc.*), dites-le-moi !\n- **Obtenir une estimation hypothétique** (en supposant un compteur similaire à un autre), je peux vous donner une fourchette basée sur des données comparables (mais cela reste une estimation).\n- **Vérifier la météo ou les jours fériés** pour demain (2026-12-09), je peux aussi vous donner ces infos.\n\nDites-moi ce qui vous intéresse ! 🚴‍♂️"
+  },
+  {
+    "question": "Raconte-moi une blague.",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **compteur précis** ! 😄\n\n*(Et si tu veux des infos sur les compteurs ou des prévisions de cyclistes, je suis là !)* 🚴‍♂️"
+  }
+]
