@@ -1,10 +1,16 @@
-
-import requests
+import unicodedata
 from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import requests
 
 # Coordonnées de Paris
 PARIS_LATITUDE = 48.8566
 PARIS_LONGITUDE = 2.3522
+
+# tools.py est dans src/assistant/ : la racine du projet est 2 niveaux au-dessus
+COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
 
 
 def predict_bike_count(date_prevision: str, counter_id: str):
@@ -107,23 +113,82 @@ def get_public_holidays(date_prevision: str):
         return {"error": f"Erreur lors de l'appel jours fériés : {error}"}
 
 
-# Table PROVISOIRE : identifiants fictifs, à remplacer par les vrais compteurs des CSV
-COUNTERS = {
-    "100001": "Boulevard de Sébastopol (exemple)",
-    "100002": "Quai d'Orsay (exemple)",
-}
+# ---------------------------------------------------------------------------
+# Recherche de compteur (à partir de data/compteurs.csv, créé par build_counters.py)
+# ---------------------------------------------------------------------------
+
+STOP_WORDS = {"de", "du", "des", "la", "le", "les", "d", "l", "et"}
+TYPE_WORDS = {"rue", "boulevard", "bd", "avenue", "av", "quai", "place", "pont", "faubourg"}
+
+_counters_cache = None
+
+
+def _tokens(text: str):
+    """Découpe en mots sans accents ni majuscules ni mots vides."""
+    text = unicodedata.normalize("NFKD", str(text))
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    for ch in "'’-,.":
+        text = text.replace(ch, " ")
+    return [t for t in text.split() if t not in STOP_WORDS]
+
+
+def _load_counters():
+    global _counters_cache
+    if _counters_cache is None:
+        df = pd.read_csv(COUNTERS_FILE).fillna("")
+        df["tokens"] = (df["counter_name"] + " " + df["site_name"]).map(
+            lambda s: set(_tokens(s))
+        )
+        _counters_cache = df
+    return _counters_cache
 
 
 def find_counter(street_name: str):
-    """Cherche un compteur vélo dont le nom contient le nom de rue donné."""
-    query = street_name.lower()
-    matches = [
-        {"counter_id": cid, "name": name}
-        for cid, name in COUNTERS.items()
-        if query in name.lower()
-    ]
-    if not matches:
-        return {"error": f"Aucun compteur trouvé pour « {street_name} »"}
-    return {"matches": matches}
+    """Cherche les compteurs vélo dont le nom contient les mots de la rue."""
+    if not COUNTERS_FILE.exists():
+        return {"error": "data/compteurs.csv introuvable : lancer build_counters.py"}
+
+    df = _load_counters()
+    query = _tokens(street_name)
+
+    # 1er essai avec tous les mots, 2e essai sans « rue », « boulevard », etc.
+    for words in (query, [t for t in query if t not in TYPE_WORDS]):
+        if not words:
+            continue
+        found = df[df["tokens"].map(lambda t: all(w in t for w in words))]
+        if not found.empty:
+            return {
+                "matches": [
+                    {"counter_id": r.counter_id, "name": r.counter_name}
+                    for r in found.head(5).itertuples()
+                ]
+            }
+
+    return {"error": f"Aucun compteur trouvé pour « {street_name} »"}
 
 
+# ---------------------------------------------------------------------------
+# Météo historique (pour entraîner le modèle, utilisée par export_meteo.py)
+# ---------------------------------------------------------------------------
+
+def get_weather_history(start_date: str, end_date: str) -> pd.DataFrame:
+    """Météo quotidienne à Paris sur une période (pour entraîner le modèle)."""
+    response = requests.get(
+        "https://archive-api.open-meteo.com/v1/archive",
+        params={
+            "latitude": PARIS_LATITUDE,
+            "longitude": PARIS_LONGITUDE,
+            "start_date": start_date,
+            "end_date": end_date,
+            "daily": (
+                "temperature_2m_max,temperature_2m_min,"
+                "precipitation_sum,wind_speed_10m_max,weather_code"
+            ),
+            "timezone": "Europe/Paris",
+        },
+        timeout=60,
+    )
+    response.raise_for_status()
+    df = pd.DataFrame(response.json()["daily"]).rename(columns={"time": "date"})
+    df["date"] = pd.to_datetime(df["date"])
+    return df
