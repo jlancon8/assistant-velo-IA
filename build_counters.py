@@ -65,5 +65,14 @@ counters["site_name"] = counters["site_name"].fillna("")
 counters = counters[
     counters["niveau_actuel"].notna() & (counters["first_date"] <= "2024-12-31")
 ]
+
+# Un même sens a parfois deux identifiants (anciens et nouveaux capteurs) :
+# on garde celui qui compte le plus aujourd'hui.
+counters["site_id"] = counters["counter_id"].str.split("-").str[0]
+counters = (
+    counters.sort_values("niveau_actuel", ascending=False)
+    .drop_duplicates(subset=["site_id", "counter_name"])
+    .sort_values(["site_id", "counter_name"])
+)
 counters.to_csv("data/compteurs.csv", index=False, encoding="utf-8")
-print(f"{len(counters)} compteurs utilisables enregistrés dans data/compteurs.csv")
+print(f"{len(counters)} compteurs retenus sur {counters['site_id'].nunique()} sites")

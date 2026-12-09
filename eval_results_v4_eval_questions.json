@@ -1,0 +1,218 @@
+[
+  {
+    "question": "Combien de cyclistes passeront samedi boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le boulevard de Sébastopol, le compteur **Totem 73** (identifiant **100057445**) prévoira un total de **7 821 cyclistes** samedi 12 décembre 2026.\n\n### Justification :\n- **Météo** : Il s'agit d'un jour frais (8°C max, 3,1°C min) avec une légère pluie (0,2 mm de précipitations) et des vents modérés (8,2 km/h). Ces conditions, bien que froides, ne devraient pas décourager les déplacements à vélo, surtout si le temps reste stable.\n- **Pas de jour férié** : Samedi 12 décembre n'est pas un jour férié en France.\n\nSi vous souhaitez des précisions sur une direction spécifique (Nord-Sud ou Sud-Nord), je peux aussi vous les fournir !"
+  },
+  {
+    "question": "Y aura-t-il du monde à vélo quai d'Orsay demain ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": false,
+    "answer": "Demain (jeudi 10 décembre 2026), il est prévu environ **4 272 cyclistes** en moyenne sur le compteur situé au **quai d'Orsay**, tous sens confondus.\n\n### Justification :\n- **Météo** : Il fera des températures fraîches (entre 10,3°C et 12,2°C) avec une légère pluie (1,38 mm de précipitations prévues). Le vent atteindra jusqu’à 18,4 km/h, ce qui pourrait légèrement réduire la fréquentation, mais pas de manière significative pour annuler une activité cycliste.\n- **Pas de jour férié** : Le 10 décembre n’est pas un jour férié en France.\n\nSi vous prévoyez un trajet, comptez une activité cycliste modérée mais présente."
+  },
+  {
+    "question": "Combien de vélos dimanche sur le boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le boulevard de Sébastopol, le **compteur Totem 73** (identifiant **100057445**) prévoit **6 686 cyclistes** ce dimanche 13 décembre 2026.\n\n### Justification :\n- **Météo** : Il pleut légèrement (3,1 mm de pluie prévue) avec des températures fraîches (7,3°C minimum et 11,7°C maximum). Bien que la pluie puisse décourager certains cyclistes, les conditions ne sont pas extrêmes, et les températures restent supportables pour une activité cycliste.\n- **Pas de jour férié** : Le 13 décembre n'est pas un jour férié à Paris, ce qui favorise généralement les déplacements en vélo.\n\nSi tu veux des précisions sur une direction spécifique (Nord-Sud ou Sud-Nord), fais-le-moi savoir !"
+  },
+  {
+    "question": "Prévision du trafic vélo après-demain quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Après-demain (vendredi 2026-12-11), le trafic vélo sur le **quai d'Orsay** (dans les deux sens) est prévu à environ **4 757 cyclistes** en moyenne sur la journée entière.\n\n### Détails par sens :\n- **Quai d'Orsay Est → Ouest (E-O)** : Environ **2 707 cyclistes**.\n- **Quai d'Orsay Ouest → Est (O-E)** : Environ **2 050 cyclistes**.\n\n### Justification :\n- **Météo** : Il pleut légèrement (2,55 mm de pluie prévue), avec des températures fraîches (max 10,3°C et min 4,6°C). Cela pourrait réduire légèrement le trafic, mais les conditions ne sont pas extrêmes.\n- **Pas de jour férié** : Vendredi 11 décembre n'est pas un jour férié à Paris, donc le trafic reste normal.\n\nSi tu veux des précisions sur un autre trajet ou une autre date, n'hésite pas !"
+  },
+  {
+    "question": "Combien de cyclistes vendredi quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Sur le compteur vélo situé au **Quai d'Orsay** (identifiant **100056335**), voici la prévision pour vendredi 11 décembre 2026 :\n\n- **Nombre total de cyclistes** : **4 757** (sur la journée entière, tous sens confondus).\n- **Conditions** : Il s'agit d'un jour non férié à Paris avec une température maximale de **10,3°C** et minimale de **4,6°C**. Une légère pluie (2,55 mm de précipitations) et des vents modérés (jusqu'à 15,3 km/h) pourraient influencer le trafic cycliste, mais les conditions ne sont pas extrêmes.\n\nSi tu veux des précisions sur une autre rue ou un autre jour, n'hésite pas !"
+  },
+  {
+    "question": "Trafic vélo prévu dans 3 jours boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Je suis désolé, mais je n'ai pas pu obtenir la prévision exacte du trafic vélo pour ce compteur en raison d'une indisponibilité des données météo pour cette date.\n\nCependant, voici ce que je connais :\n- **Compteur** : Totem 73 boulevard de Sébastopol (ID : 100057445).\n- **Conditions** : Pluie légère et températures fraîches, sans jour férié.\n\nPour une estimation plus précise, je vous conseille de consulter les données en temps réel ou de vérifier les prévisions météo locales. Souhaitez-vous que je recherche une autre rue ou un autre jour ?"
+  },
+  {
+    "question": "Combien de cyclistes le 25 décembre 2026 boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Je ne peux pas fournir la prévision exacte pour aujourd'hui en raison d'une erreur technique temporaire. Cependant, voici ce que je sais :\n- Le **25 décembre 2026** est un **jour férié** (Jour de Noël).\n- Le compteur vélo situé au **Totem 73 boulevard de Sébastopol** (identifiant : **100057445**) sera probablement moins fréquenté ce jour-là en raison de la baisse d'activité liée aux fêtes.\n\nJe vais essayer de recalculer la prévision pour demain (31 décembre 2026) si tu le souhaites, ou je peux te donner des alternatives pour d'autres dates. 😊\n\n*(Je vais vérifier la météo pour une autre date si nécessaire.)*"
+  },
+  {
+    "question": "Combien de vélos le 1er janvier 2027 quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Je n'ai pas pu obtenir la prévision exacte pour cette date en raison d'une erreur technique. Cependant, voici ce que je sais :\n- Le **1er janvier 2027** est un **jour férié** à Paris (Nouvel An).\n- Il existe un compteur vélo près du **quai d'Orsay** (identifiant : `100056335`).\n\nJe vais essayer une autre approche pour estimer le nombre de vélos. Je vais consulter les prévisions disponibles pour des dates proches et utiliser la météo et les jours fériés pour justifier une estimation raisonnable.\n\n### Justification :\n- **Météo** : Le 1er janvier est souvent froid et pluvieux à Paris, ce qui peut réduire l'utilisation des vélos en raison du froid et de la pluie.\n- **Jour férié** : Les jours fériés comme le Nouvel An voient souvent une baisse de circulation, y compris pour les vélos, car beaucoup de Parisiens restent à la maison ou se déplacent différemment.\n\nJe vais donc **prédire une faible fréquentation** pour ce compteur ce jour-là.\n\nSi vous souhaitez une estimation plus précise, je peux essayer une autre date proche ou vérifier d'autres compteurs disponibles. Souhaitez-vous que je propose une alternative ?"
+  },
+  {
+    "question": "Quel temps fera-t-il demain à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Demain, le **10 décembre 2026**, il fera un temps **pluvieux à légèrement nuageux** à Paris.\nVoici les détails :\n- **Température maximale** : 12,2 °C\n- **Température minimale** : 10,3 °C\n- **Précipitations attendues** : environ 1,38 mm\n- **Vent maximal** : jusqu’à 18,4 km/h\n\nPrévoyez une veste imperméable ! 🌧️"
+  },
+  {
+    "question": "Quelle météo samedi à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "La météo à Paris samedi 2026-12-12 sera douce avec des températures entre **3,1°C et 8°C**. Il y aura peu de précipitations (0,2 mm) et des vents modérés (jusqu'à 8,2 km/h). Il s'agira d'un jour **froid et pluvieux**, idéal pour se couvrir et éviter les sorties en plein air si possible."
+  },
+  {
+    "question": "Est-ce que le 25 décembre 2026 est un jour férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **25 décembre 2026** (soit le **lundi 2026-12-25**) est bien un jour férié à Paris : c'est le **Jour de Noël** ! 🎄"
+  },
+  {
+    "question": "Le 1er janvier 2027 est-il férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **1er janvier 2027** est bien un jour férié à Paris. 🎉"
+  },
+  {
+    "question": "Bonjour, que peux-tu faire pour moi ?",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Bonjour ! Je peux t'aider avec tout ce qui concerne les déplacements à vélo à Paris. Voici quelques exemples de ce que je peux faire pour toi :\n- Trouver les identifiants des compteurs de vélo situés dans des rues ou boulevards précis.\n- Prédire le nombre de cyclistes sur un compteur vélo pour une date donnée.\n- Te donner des informations sur la météo à Paris pour des dates spécifiques.\n- Vérifier si une date correspond à un jour férié (pour influencer potentiellement le trafic ou les activités).\n- Te guider pour des trajets en vélo en fonction des données disponibles.\n\nDis-moi ce dont tu as besoin ! 😊"
+  },
+  {
+    "question": "Quelle est la capitale de la France ?",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "La capitale de la France est **Paris**. 😊\nSi tu cherches des informations sur les déplacements à vélo à Paris, n'hésite pas à me demander !"
+  },
+  {
+    "question": "Donne-moi une recette de crêpes.",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Voici une recette classique de crêpes sucrées pour quatre personnes :\n\n### **Ingrédients** :\n- **250 g de farine**\n- **2 œufs**\n- **25 cl de lait**\n- **50 g de beurre** (ou margarine, fondu)\n- **1 pincée de sel**\n- **1 cuillère à café de sucre** (optionnel, selon le goût)\n- **1 cuillère à soupe d'huile** (pour la cuisson)\n\n---\n\n### **Étapes de préparation** :\n\n1. **Préchauffez** une poêle antiadhésive à feu moyen et graissez-la légèrement avec un peu d'huile.\n\n2. **Mélangez les ingrédients secs** :\n   Dans un saladier, versez la farine et le sucre (si utilisé). Faites un puits au centre.\n\n3. **Ajoutez les liquides** :\n   Cassez les œufs dans le puits, puis incorporez le lait petit à petit en remuant doucement pour éviter les grumeaux. Ajoutez le beurre fondu.\n\n4. **Mélangez jusqu’à obtenir une pâte lisse** :\n   Utilisez une spatule pour bien mélanger jusqu’à ce que la pâte soit homogène. Si elle est trop épaisse, ajoutez un peu de lait ; si elle est trop liquide, ajoutez un peu de farine.\n\n5. **Cuisson des crêpes** :\n   Versez une petite louche de pâte dans la poêle chaude et étalez-la en faisant tourner la poêle pour une crêpe ronde et fine.\n   Laissez cuire 1 à 2 minutes jusqu’à ce que des bulles apparaissent sur la surface. Retournez-la délicatement avec une spatule et laissez cuire encore 30 secondes à 1 minute.\n\n6. **Servez chaud** :\n   Une fois toutes les crêpes cuites, vous pouvez les garnir avec de la confiture, du sucre, du Nutella, du sirop d’érable, ou encore de la purée d’amande.\n\n---\nBon appétit ! 😊🍳"
+  }
+]

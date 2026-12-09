@@ -1,5 +1,5 @@
 [
-  {"question": "Faut-il s'attendre à beaucoup de vélos mercredi quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 2, "street": "Orsay"},
+  {"question": "Faut-il s'attendre à beaucoup de vélos lundi quai d'Orsay ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "weekday": 0, "street": "Orsay"},
   {"question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?", "expected_tools": ["find_counter", "predict_bike_count", "get_weather", "get_public_holidays"], "date_offset": 5, "street": "Sébastopol"},
   {"question": "Va-t-il pleuvoir jeudi à Paris ?", "expected_tools": ["get_weather"], "weekday": 3},
   {"question": "Quelle météo après-demain ?", "expected_tools": ["get_weather"], "date_offset": 2},

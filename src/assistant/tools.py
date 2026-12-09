@@ -15,21 +15,33 @@ COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
 
 
 
-
 def predict_bike_count(date_prevision: str, counter_id: str):
-    """Prévision du nombre de cyclistes sur la journée (modèle entraîné)."""
+    """Prévision du nombre de cyclistes sur la journée pour un site de comptage
+    (somme des sens de circulation) ou pour un compteur précis."""
+    df = _load_counters()
+    sous_compteurs = df[df["site_id"] == str(counter_id)]
+    if sous_compteurs.empty:                       # identifiant de compteur direct
+        sous_compteurs = df[df["counter_id"] == str(counter_id)]
+    if sous_compteurs.empty:
+        return {"error": f"Identifiant {counter_id} inconnu : utiliser find_counter"}
+
     meteo = get_weather(date_prevision)
+    total, details = 0, []
     try:
-        result = predict_daily(date_prevision, counter_id, meteo)
+        for r in sous_compteurs.itertuples():
+            res = predict_daily(date_prevision, r.counter_id, meteo)
+            total += res["valeur"]
+            details.append({"direction": r.counter_name, "predicted": res["valeur"]})
     except Exception as error:
         return {"error": f"Prévision impossible : {error}"}
 
     return {
         "date": date_prevision,
-        "counter_id": counter_id,
-        "predicted_count": result["valeur"],
-        "model": result["nom"],
-        "unit": "nombre de cyclistes sur la journée entière",
+        "counter_id": str(counter_id),
+        "predicted_count": total,
+        "details": details,
+        "model": res["nom"],
+        "unit": "nombre de cyclistes sur la journée entière, tous sens confondus",
     }
 
 
@@ -142,7 +154,7 @@ def _tokens(text: str):
 def _load_counters():
     global _counters_cache
     if _counters_cache is None:
-        df = pd.read_csv(COUNTERS_FILE).fillna("")
+        df = pd.read_csv(COUNTERS_FILE, dtype={"counter_id": str, "site_id": str}).fillna("")
         df["tokens"] = (df["counter_name"] + " " + df["site_name"]).map(
             lambda s: set(_tokens(s))
         )
@@ -150,8 +162,10 @@ def _load_counters():
     return _counters_cache
 
 
+
+
 def find_counter(street_name: str):
-    """Cherche les compteurs vélo dont le nom contient les mots de la rue."""
+    """Cherche les sites de comptage vélo dont le nom contient les mots de la rue."""
     if not COUNTERS_FILE.exists():
         return {"error": "data/compteurs.csv introuvable : lancer build_counters.py"}
 
@@ -166,12 +180,21 @@ def find_counter(street_name: str):
         if not found.empty:
             return {
                 "matches": [
-                    {"counter_id": r.counter_id, "name": r.counter_name}
-                    for r in found.head(5).itertuples()
+                    {
+                        "counter_id": site_id,
+                        "name": g["site_name"].iloc[0] or g["counter_name"].iloc[0],
+                        "directions": g["counter_name"].tolist(),
+                    }
+                    for site_id, g in list(found.groupby("site_id"))[:5]
                 ]
             }
 
     return {"error": f"Aucun compteur trouvé pour « {street_name} »"}
+
+
+
+
+
 
 
 # ---------------------------------------------------------------------------

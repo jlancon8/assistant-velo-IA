@@ -59,5 +59,6 @@ print(f"\nBons outils : {sum(r['tools_ok'] for r in results)}/{n}")
 print(f"Bons arguments : {sum(r['args_ok'] for r in results)}/{n}")
 print(f"Cas parfaits : {sum(r['tools_ok'] and r['args_ok'] for r in results)}/{n}")
 
-with open(f"eval_results_{version}.json", "w", encoding="utf-8") as f:
+nom = questions_file.replace(".json", "")
+with open(f"eval_results_{version}_{nom}.json", "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False, indent=2)

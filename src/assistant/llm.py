@@ -19,7 +19,7 @@ tools = [
         "type": "function",
         "function": {
             "name": "predict_bike_count",
-            "description": "Prévoir le nombre de vélos à une date donnée sur un compteur parisien.",
+            "description": "Identifiant renvoyé par find_counter, à recopier tel quel",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -102,6 +102,8 @@ def build_system_prompt(version: str = "v3") -> str:
     today = date.today()
     jours = [today + timedelta(days=n) for n in range(14)]
 
+
+
     def label(n: int) -> str:
         if version == "v1":
             return ""
@@ -111,10 +113,14 @@ def build_system_prompt(version: str = "v3") -> str:
             return " (demain)"
         if n == 2:
             return " (après-demain)"
-        return f" (dans {n} jours)" if version == "v3" else ""
+        return f" (dans {n} jours)" if version in ("v3", "v4") else ""
 
     calendrier = "\n".join(
-        f"- {JOURS[d.weekday()]} : {d.isoformat()}{label(n)}"
+        (
+            f"- {d.isoformat()} : dans {n} jours"   # v4 : pas de nom de jour après 7 jours
+            if version == "v4" and n >= 7
+            else f"- {JOURS[d.weekday()]} : {d.isoformat()}{label(n)}"
+        )
         for n, d in enumerate(jours)
     )
 
@@ -136,7 +142,7 @@ def build_system_prompt(version: str = "v3") -> str:
         "d'un outil.\n"
     )
 
-    if version in ("v2", "v3"):
+    if version in ("v2", "v3", "v4"):
         prompt += (
             "- Si find_counter ne trouve aucun compteur, dis-le à "
             "l'utilisateur sans essayer d'autres rues.\n"
@@ -146,6 +152,15 @@ def build_system_prompt(version: str = "v3") -> str:
             "- Si on te demande la météo, appelle TOUJOURS get_weather.\n"
             "- Pour une date absolue (ex. 1er janvier 2027), convertis-la "
             "en YYYY-MM-DD.\n"
+            "- Ne propose jamais de rue ou de compteur qui ne vient pas "
+            "d'un résultat de find_counter.\n"
+        )
+
+
+    if version == "v4":
+        prompt += (
+            "- Pour un jour de la semaine (ex. samedi), prends la première "
+            "date correspondante du calendrier.\n"
         )
 
     return prompt
@@ -200,8 +215,12 @@ def ask_llm(message: str, prompt_version: str = "v3"):
 
         # Le LLM veut conclure : on vérifie qu'il n'a pas oublié la prévision
         appeles = {c["tool"] for c in tool_log}
+        compteur_trouve = any(
+            c["tool"] == "find_counter" and "matches" in c["result"]
+            for c in tool_log
+        )
         if (
-            "find_counter" in appeles
+            compteur_trouve
             and "predict_bike_count" not in appeles
             and relances < 2
         ):
@@ -221,7 +240,6 @@ def ask_llm(message: str, prompt_version: str = "v3"):
         break
 
     return response.message.content, tool_log
-
 
 if __name__ == "__main__":
     question = "Combien de cyclistes passeront samedi boulevard de Sébastopol ?"
