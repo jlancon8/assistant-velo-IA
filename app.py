@@ -2,8 +2,21 @@ import streamlit as st
 
 from src.assistant.llm import ask_llm
 
+MODELES = {
+    "Sans lags : prévision (par défaut)": "prevision",
+    "Avec lags : référence (dates passées)": "reference",
+}
+
 st.title("Assistant vélo Paris")
 st.caption("Pose une question sur l'affluence à vélo, la météo ou les jours fériés.")
+
+choix = st.sidebar.radio("Modèle de prévision", list(MODELES))
+st.sidebar.caption(
+    "Le modèle sans lags prévoit n'importe quelle date. Le modèle avec lags est "
+    "plus précis (MAE 8,4 contre 14,3) mais il a besoin des comptages passés : "
+    "il ne fonctionne que pour une date jusqu'au 31/12/2025, par exemple "
+    "« Combien de cyclistes le 13 décembre 2025 boulevard de Sébastopol ? »."
+)
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -31,7 +44,11 @@ if question:
 
     with st.chat_message("assistant"):
         with st.spinner("Réflexion en cours..."):
-            answer, calls = ask_llm(question)
+            try:
+                answer, calls = ask_llm(question, modele=MODELES[choix])
+            except Exception as error:
+                answer = f"Impossible de joindre le LLM. Ollama est-il lancé ? ({error})"
+                calls = []
         st.markdown(answer)
         show_calls(calls)
 

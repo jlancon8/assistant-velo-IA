@@ -1,6 +1,6 @@
 import ollama
 from datetime import date, timedelta
-
+import os
 from src.assistant.tools import (
     predict_bike_count,
     get_weather,
@@ -8,7 +8,7 @@ from src.assistant.tools import (
     find_counter,
 )
 
-MODEL = "ministral-3:3b"
+MODEL = os.environ.get("OLLAMA_MODEL", "ministral-3:3b")
 MAX_TOURS = 5  # évite une boucle infinie si le LLM insiste
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
@@ -19,7 +19,7 @@ tools = [
         "type": "function",
         "function": {
             "name": "predict_bike_count",
-            "description": "Identifiant renvoyé par find_counter, à recopier tel quel",
+            "description": "Prévoir le nombre de cyclistes sur une journée pour un site de comptage.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -29,7 +29,7 @@ tools = [
                     },
                     "counter_id": {
                         "type": "string",
-                        "description": "Identifiant du compteur vélo"
+                        "description": "Identifiant renvoyé par find_counter, à recopier tel quel"
                     }
                 },
                 "required": ["date_prevision", "counter_id"]
@@ -93,7 +93,7 @@ available_functions = {
 }
 
 
-def build_system_prompt(version: str = "v3") -> str:
+def build_system_prompt(version: str = "v3", modele: str = "prevision") -> str:
     """
     v1 : calendrier sans étiquettes, règles de base
     v2 : v1 + 4 règles supplémentaires + étiquettes aujourd'hui/demain/après-demain
@@ -163,12 +163,19 @@ def build_system_prompt(version: str = "v3") -> str:
             "date correspondante du calendrier.\n"
         )
 
+    if modele == "reference":
+        prompt += (
+            "- Pour une date passée, garde exactement l'année indiquée par "
+            "l'utilisateur : ne la remplace jamais par l'année en cours.\n"
+        )
+
+
     return prompt
 
 
-def ask_llm(message: str, prompt_version: str = "v3"):
+def ask_llm(message: str, prompt_version: str = "v3", modele: str = "prevision"):
     messages = [
-        {"role": "system", "content": build_system_prompt(prompt_version)},
+        {"role": "system", "content": build_system_prompt(prompt_version, modele)},
         {"role": "user", "content": message},
     ]
     tool_log = []
@@ -193,7 +200,8 @@ def ask_llm(message: str, prompt_version: str = "v3"):
             for tool_call in response.message.tool_calls:
                 name = tool_call.function.name
                 args = dict(tool_call.function.arguments)
-
+                if name == "predict_bike_count":
+                    args["modele"] = modele   # choisi dans l'interface, pas par le LLM
                 function = available_functions.get(name)
                 if function is None:
                     result = {"error": "Outil inconnu"}
@@ -239,7 +247,7 @@ def ask_llm(message: str, prompt_version: str = "v3"):
 
         break
 
-    return response.message.content, tool_log
+    return response.message.content or "Je n'ai pas réussi à répondre : trop d'appels d'outils.", tool_log
 
 if __name__ == "__main__":
     question = "Combien de cyclistes passeront samedi boulevard de Sébastopol ?"

@@ -1,14 +1,20 @@
+from datetime import date, timedelta
+
 from src.assistant.tools import (
-    predict_bike_count,
-    get_weather,
-    get_public_holidays
+    find_counter, predict_bike_count, get_weather, get_public_holidays,
 )
 
-print("PRÉDICTION VÉLO")
-print(predict_bike_count("2026-05-01", "1001"))
+demain = (date.today() + timedelta(days=3)).isoformat()
+
+print("COMPTEUR")
+r = find_counter("Sébastopol")
+print(r)
+
+print("\nPRÉDICTION VÉLO")
+print(predict_bike_count(demain, r["matches"][0]["counter_id"]))
 
 print("\nMÉTÉO")
-print(get_weather("2026-05-01", "Paris"))
+print(get_weather(demain))
 
 print("\nJOUR FÉRIÉ")
-print(get_public_holidays("2026-05-01"))
+print(get_public_holidays("2026-12-25"))

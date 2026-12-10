@@ -4,6 +4,7 @@ from pathlib import Path
 from src.prediction.predict import predict_daily
 import pandas as pd
 import requests
+from functools import lru_cache
 
 # Coordonnées de Paris
 PARIS_LATITUDE = 48.8566
@@ -14,8 +15,18 @@ COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
 
 
 
+@lru_cache(maxsize=8)
+def _holidays_of_year(year: int) -> dict:
+    url = f"https://calendrier.api.gouv.fr/jours-feries/metropole/{year}.json"
+    response = requests.get(url, timeout=15)
+    response.raise_for_status()
+    return response.json()
 
-def predict_bike_count(date_prevision: str, counter_id: str):
+
+
+
+
+def predict_bike_count(date_prevision: str, counter_id: str, modele: str = "prevision"):
     """Prévision du nombre de cyclistes sur la journée pour un site de comptage
     (somme des sens de circulation) ou pour un compteur précis."""
     df = _load_counters()
@@ -29,7 +40,7 @@ def predict_bike_count(date_prevision: str, counter_id: str):
     total, details = 0, []
     try:
         for r in sous_compteurs.itertuples():
-            res = predict_daily(date_prevision, r.counter_id, meteo)
+            res = predict_daily(date_prevision, r.counter_id, meteo, modele)
             total += res["valeur"]
             details.append({"direction": r.counter_name, "predicted": res["valeur"]})
     except Exception as error:
@@ -54,7 +65,8 @@ def get_weather(date_prevision: str, location: str = "Paris"):
     try:
         requested_date = date.fromisoformat(date_prevision)
         today = date.today()
-
+        if (requested_date - today).days > 15:
+            return {"error": "Météo indisponible : la prévision ne couvre que 16 jours à partir d'aujourd'hui."}
         if requested_date < today:
             url = "https://archive-api.open-meteo.com/v1/archive"
         else:
@@ -105,17 +117,7 @@ def get_public_holidays(date_prevision: str):
     """
     try:
         requested_date = date.fromisoformat(date_prevision)
-        year = requested_date.year
-
-        url = (
-            "https://calendrier.api.gouv.fr/"
-            f"jours-feries/metropole/{year}.json"
-        )
-
-        response = requests.get(url, timeout=15)
-        response.raise_for_status()
-
-        holidays = response.json()
+        holidays = _holidays_of_year(requested_date.year)
         holiday_name = holidays.get(date_prevision)
 
         return {
@@ -130,7 +132,6 @@ def get_public_holidays(date_prevision: str):
 
     except requests.RequestException as error:
         return {"error": f"Erreur lors de l'appel jours fériés : {error}"}
-
 
 # ---------------------------------------------------------------------------
 # Recherche de compteur (à partir de data/compteurs.csv, créé par build_counters.py)
