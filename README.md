@@ -199,11 +199,12 @@ Jeu 1 : 15 questions annotées à la main (outil attendu, date attendue, rue att
 
 Les mesures ont été faites deux jours de suite (mercredi 9 et jeudi 10 décembre 2026), car le calendrier injecté dans le prompt change chaque jour. Chaque cellule indique : cas parfaits du jeu 1 + cas parfaits du jeu 2.
 
-| Version | Contenu du prompt | 9 décembre | 10 décembre |
-|---|---|---:|---:|
-| v1 | calendrier sans étiquettes, règles de base | 10 + 3 = 13/23 | 10 + 2 = 12/23 |
-| v3 | + règles « appelle toujours l'outil », conversion des dates, étiquettes « dans N jours » | 13 + 7 = 20/23 | 13 + 6 = 19/23 |
-| v4 | + noms de jours supprimés au-delà de 7 jours, « prendre la première date correspondante » | 14 + 8 = **22/23** | 15 + 7 = **22/23** |
+| Version | 9 décembre | 10 décembre | 12 décembre |
+|---|---:|---:|---:|
+| v1 | 13/23 | 12/23 | 11/23 |
+| v2 | non mesuré | non mesuré | 15/23 |
+| v3 | 20/23 | 19/23 | 19/23 |
+| v4 | **22/23** | **22/23** | **20/23** |
 
 Le classement est identique les deux jours, mais les questions qui échouent changent. Le 10 décembre, « Va-t-il pleuvoir jeudi à Paris ? » est ambiguë (nous étions jeudi) : le LLM choisit le jour même et le script attend jeudi prochain, ce qui compte une erreur pour les trois versions.
 

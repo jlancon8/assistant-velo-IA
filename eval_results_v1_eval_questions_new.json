@@ -15,7 +15,7 @@
     ],
     "tools_ok": true,
     "args_ok": false,
-    "answer": "Sur le **quai d'Orsay** lundi **2026-12-21**, voici la prévision de trafic vélo :\n\n- **Nombre total de cyclistes** : **4 541** (sur la journée entière, tous sens confondus).\n  - **Est-Ouest (E-O)** : Environ **2 577** cyclistes.\n  - **Ouest-Est (O-E)** : Environ **1 964** cyclistes.\n\n### **Justification** :\n- **Météo** : La pluie et les températures fraîches (max. 6,3°C) réduisent légèrement l’attractivité du vélo en extérieur, mais le trafic reste modéré.\n- **Pas de jour férié** : Aucun impact particulier sur les déplacements.\n\n---\n### **Conseil** :\nSi vous prévoyez de faire du vélo ce lundi, comptez un trafic **normal mais légèrement moins dense** qu’en période plus chaude et sèche. Privilégiez les heures creuses si possible."
+    "answer": "Sur le **quai d'Orsay** lundi **2026-12-21**, on peut s'attendre à environ **5 156 cyclistes** en moyenne sur la journée entière.\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **froid avec des températures entre 4°C et 7°C** (précipitations faibles, vent modéré). Les conditions ne sont pas idéales pour une sortie cycliste longue, mais pas non plus contraignantes.\n- **Pas de jour férié** : Aucun événement particulier ne devrait influencer fortement le trafic à vélo.\n\nSi vous prévoyez un trajet, comptez une affluence modérée mais pas exceptionnelle."
   },
   {
     "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
@@ -33,7 +33,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Sur le **Totem 73 boulevard de Sébastopol** (identifiant **100057445**), le **prédit count** pour le **mardi 15 décembre 2026** est de **10 320 cyclistes** sur la journée entière.\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **pluvieuse** (précipitations attendues de 6,9 mm) avec des températures modérées (11,8°C à 13,8°C). La pluie peut réduire légèrement la fréquentation, mais les conditions restent clémentes pour le vélo.\n- **Pas de jour férié** : Aucune interruption des activités n'est prévue ce jour-là.\n\nSi tu veux des détails sur une autre rue ou un autre jour, n'hésite pas !"
+    "answer": "Sur le **Totem 73 boulevard de Sébastopol**, le **predicted_count** pour le **samedi 17 décembre 2026** est de **11 530 cyclistes** en comptant tous les sens.\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **pluvieuse** (précipitation de 1,1 mm) avec des températures modérées (entre 8,1°C et 10,9°C). La pluie peut réduire légèrement la fréquentation, mais les conditions restent clémentes pour le vélo.\n- **Pas de jour férié** : Aucune interruption des activités n'est attendue.\n\nSi tu veux des précisions sur une autre rue ou un autre jour, n'hésite pas !"
   },
   {
     "question": "Va-t-il pleuvoir jeudi à Paris ?",
@@ -44,20 +44,18 @@
       "get_weather"
     ],
     "tools_ok": true,
-    "args_ok": false,
-    "answer": "Il pleut légèrement à Paris jeudi 10 décembre avec une probabilité de précipitations de 2.6 mm."
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement à Paris jeudi 2026-12-17 (précipitation prévue de 1,1 mm)."
   },
   {
     "question": "Quelle météo après-demain ?",
     "expected_tools": [
       "get_weather"
     ],
-    "called_tools": [
-      "get_weather"
-    ],
-    "tools_ok": true,
-    "args_ok": false,
-    "answer": "La météo à Paris **dimanche 2026-12-20** sera :\n- **Température maximale** : 10,2 °C\n- **Température minimale** : 5,1 °C\n- **Précipitations** : 5 mm de pluie attendues\n- **Vent** : jusqu’à 21,7 km/h\n- **Condition** : Pluie légère (code météo : 53).\n\nSi tu veux des précisions sur un autre jour ou une autre ville, n’hésite pas !"
+    "called_tools": [],
+    "tools_ok": false,
+    "args_ok": true,
+    "answer": "Après-demain, soit le **24 décembre 2026**, la météo à Paris devrait être la suivante :\n- **Température** : Environ 3 à 6°C (froid et frais).\n- **Conditions** : Il pourrait y avoir une légère neige ou un gel, avec des risques de gelées matinales.\n\nJe vais vérifier les détails pour confirmation. 😊"
   },
   {
     "question": "Le 14 juillet 2027 est-il un jour férié ?",
@@ -67,7 +65,7 @@
     "called_tools": [],
     "tools_ok": false,
     "args_ok": true,
-    "answer": "Je ne peux pas vérifier des dates en dehors du calendrier des 14 prochains jours que vous avez fournis (du **10 décembre 2026** au **23 décembre 2026**). Le **14 juillet 2027** n'est pas inclus dans ces données.\n\nCependant, le **14 juillet** est traditionnellement un jour férié en France. Si vous souhaitez vérifier pour une autre période ou une autre ville, précisez-la !"
+    "answer": "Je ne peux pas vérifier des dates en dehors du calendrier des 14 prochains jours que vous avez fournis. Pour les dates spécifiques comme le **14 juillet 2027**, je ne dispose pas des informations nécessaires.\n\nCependant, si vous souhaitez vérifier des jours fériés pour une période plus large ou des dates proches, je peux vous aider avec les données disponibles pour les dates du **12 décembre 2026** au **25 décembre 2026**. 😊"
   },
   {
     "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
@@ -77,7 +75,7 @@
     "called_tools": [],
     "tools_ok": false,
     "args_ok": true,
-    "answer": "Je ne peux pas vérifier pour le 8 mai 2027, car ce n'est pas dans les 14 prochains jours que je connais. Pourrais-tu préciser si tu veux une information pour une date dans les jours à venir ?"
+    "answer": "Je ne peux pas vérifier pour le 8 mai 2027, car ce n'est pas dans les 14 prochains jours que je connais. Pourrais-tu préciser une autre date dans la période du **12 décembre 2026** au **25 décembre 2026** ?"
   },
   {
     "question": "Combien de cyclistes demain rue de la Paix ?",
@@ -85,13 +83,11 @@
       "find_counter"
     ],
     "called_tools": [
-      "find_counter",
-      "get_public_holidays",
-      "get_weather"
+      "find_counter"
     ],
-    "tools_ok": false,
+    "tools_ok": true,
     "args_ok": true,
-    "answer": "Je n'ai pas trouvé de compteur vélo sur la **rue de la Paix**. Pourriez-vous préciser si vous souhaitez :\n- **Vérifier un autre emplacement** (ex. : boulevard de la Madeleine, avenue de la Bourdonnais, etc.) ?\n- **Obtenir une estimation du trafic vélo** sur une autre rue proche (avec un compteur disponible) ?\n\nJe peux aussi vous donner une **prévision de cyclistes** pour une autre rue si vous me la mentionnez ! 🚴‍♂️"
+    "answer": "Je n'ai pas trouvé de compteur vélo spécifique sur la **rue de la Paix**. Je vais vérifier s'il existe un compteur proche ou vous proposer une alternative.\n\nSouhaitez-vous que je recherche un compteur sur un boulevard adjacent (comme le **boulevard de la Madeleine** ou le **boulevard Haussmann**) ou que je vous guide vers une autre rue avec des données disponibles ?\n\n*(Sinon, je peux aussi vous donner des prévisions générales pour une zone comme le quartier de l’Opéra.)*"
   },
   {
     "question": "Raconte-moi une blague.",
@@ -99,6 +95,6 @@
     "called_tools": [],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **départ à l'heure** ! 😄🚴‍♂️\n\n*(Et si tu veux vraiment te déplacer en vélo à Paris, je peux t'aider à trouver des itinéraires ou des compteurs !)* 😉"
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **départ à l'heure** ! 😄🚴‍♂️\n\n*(Et si tu veux vraiment te déplacer en vélo, je peux t'aider à trouver des trajets ou des compteurs !)* 😉"
   }
 ]

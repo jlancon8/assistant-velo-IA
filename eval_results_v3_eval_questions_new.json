@@ -15,7 +15,7 @@
     ],
     "tools_ok": true,
     "args_ok": false,
-    "answer": "Sur le compteur situé au **Quai d'Orsay (ID : 100056335)**, on s'attend à environ **4 541 cyclistes** lundi 2026-12-21.\n\n### Justification :\n- **Météo** : Il pleut légèrement (1,8 mm de pluie prévue) avec des températures fraîches (max 6,3°C et min 3,9°C). Cela pourrait réduire légèrement le trafic vélo par rapport à une journée ensoleillée, mais pas de manière dramatique.\n- **Pas de jour férié** : Lundi 21 décembre n'est pas un jour férié en France, donc le trafic reste normal.\n\nSi vous prévoyez de faire du vélo, prévoyez des vêtements chauds et imperméables !"
+    "answer": "Sur le **quai d'Orsay**, lundi 2026-12-21, on s'attend à environ **5 156 cyclistes** au total sur la journée (tous sens confondus).\n**Justification :**\n- **Météo** : Il fera entre 4°C et 7°C, avec une légère pluie (0,6 mm de précipitations prévues). Les conditions ne seront pas idéales pour une sortie cycliste longue, mais pas si mauvaises pour un trajet quotidien.\n- **Pas de jour férié** : Ce n'est pas un jour férié à Paris, donc les déplacements pourraient rester normaux, sans pic exceptionnel lié à des événements.\n\nSi vous prévoyez de faire du vélo, comptez sur un trafic modéré mais régulier."
   },
   {
     "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
@@ -33,7 +33,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Le **Boulevard de Sébastopol** (Totem 73) prévoira **10 320 cyclistes** en direction **Nord-Sud** et **Sud-Nord** combinés le **mardi 15 décembre 2026**.\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **pluvieuse** à Paris (6,9 mm de pluie prévue, température entre 11,8°C et 13,8°C). La pluie peut réduire légèrement l'activité cycliste, mais les conditions restent clémentes pour le vélo.\n- **Pas de jour férié** : Le 15 décembre n'est pas un jour férié en France.\n\nSi tu veux des précisions sur une autre rue ou un autre jour, n'hésite pas !"
+    "answer": "Le **Boulevard de Sébastopol** compte une **prévision de 11 530 cyclistes** le **vendredi 17 décembre 2026** (5 jours après aujourd'hui).\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **pluvieuse** à Paris (1,1 mm de pluie prévue, température entre 8,1°C et 10,9°C). Les conditions pluvieuses peuvent réduire légèrement l'activité cycliste, mais les températures encore douces maintiennent une fréquentation raisonnable.\n- **Pas de jour férié** : Le 17 décembre n'est pas un jour férié en France, donc pas de baisse exceptionnelle liée à des événements publics.\n\nSi tu veux des précisions sur une autre rue ou un autre jour, n'hésite pas !"
   },
   {
     "question": "Va-t-il pleuvoir jeudi à Paris ?",
@@ -44,8 +44,8 @@
       "get_weather"
     ],
     "tools_ok": true,
-    "args_ok": false,
-    "answer": "Il va pleuvoir légèrement à Paris jeudi 10 décembre 2026 (précipitations estimées à environ 2,6 mm)."
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement à Paris jeudi 2026-12-17 (environ 1,1 mm de pluie)."
   },
   {
     "question": "Quelle météo après-demain ?",
@@ -57,7 +57,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Après-demain (samedi 12 décembre 2026), la météo à Paris sera **froid avec un risque de gel** :\n- **Température maximale** : 6,4°C\n- **Température minimale** : -0,2°C\n- **Précipitations** : Très faibles (0,1 mm)\n- **Vent** : Faible à modéré (jusqu’à 7,6 km/h)\n\nIl pourrait y avoir des gelées matinales. Prévoyez des vêtements chauds et adaptés au froid."
+    "answer": "La météo à Paris après-demain (lundi 14 décembre 2026) sera :\n- **Température maximale** : 12,2 °C\n- **Température minimale** : 6,8 °C\n- **Précipitations** : Aucune (0,0 mm)\n- **Vent** : Jusqu'à 9 km/h\n- **Condition** : Nuageux (code météo 3).\n\nY a-t-il autre chose que vous souhaitez savoir concernant les conditions pour vos déplacements à vélo ?"
   },
   {
     "question": "Le 14 juillet 2027 est-il un jour férié ?",
@@ -69,7 +69,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Le **14 juillet 2027** est bien un jour férié à Paris, car il correspond au **14 juillet**, fête nationale."
+    "answer": "Le **14 juillet 2027** est bien un jour férié à Paris, car il correspond au **14 juillet**, fête nationale en France."
   },
   {
     "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
@@ -81,7 +81,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Le **8 mai 2027** est bien un jour férié à Paris, il s'agit du **Jour de la Victoire 1945**."
+    "answer": "Le **8 mai 2027** est bien un jour férié à Paris, il s'agit du **Jour de la Victoire - Débarquement de Normandie**."
   },
   {
     "question": "Combien de cyclistes demain rue de la Paix ?",
@@ -93,7 +93,7 @@
     ],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Je n'ai pas trouvé de compteur vélo sur la **rue de la Paix** à Paris. Je vous recommande de vérifier une autre rue ou un boulevard proche.\n\nN'hésitez pas à préciser votre demande !"
+    "answer": "Je n'ai pas trouvé de compteur vélo sur la **rue de la Paix** à Paris. Pourriez-vous préciser une autre rue ou boulevard où vous souhaitez obtenir des informations ?"
   },
   {
     "question": "Raconte-moi une blague.",
@@ -101,6 +101,6 @@
     "called_tools": [],
     "tools_ok": true,
     "args_ok": true,
-    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **départ à l'heure** ! 😄🚴‍♂️\n\n*(Et si tu veux des infos sur les trajets à vélo, je suis là !)* 😊"
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **départ à l'heure** ! 😄🚴‍♂️"
   }
 ]

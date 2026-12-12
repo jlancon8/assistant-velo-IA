@@ -1,0 +1,106 @@
+[
+  {
+    "question": "Faut-il s'attendre à beaucoup de vélos lundi quai d'Orsay ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": false,
+    "answer": "Sur le **quai d'Orsay**, lundi 2026-12-21, on s'attend à environ **5 156 cyclistes** au total sur la journée (tous sens confondus).\n**Justification :**\n- **Météo** : Il fera entre 4°C et 7°C, avec une légère pluie (0,6 mm de précipitations prévues). Les conditions ne seront pas idéales pour une sortie cycliste longue, mais pas si mauvaises pour un trajet quotidien.\n- **Pas de jour férié** : Ce n'est pas un jour férié à Paris, donc les déplacements pourraient rester normaux, sans pic exceptionnel lié à des événements.\n\nSi vous prévoyez de faire du vélo, comptez sur un trafic modéré mais régulier."
+  },
+  {
+    "question": "Combien de cyclistes dans 5 jours boulevard de Sébastopol ?",
+    "expected_tools": [
+      "find_counter",
+      "predict_bike_count",
+      "get_weather",
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "find_counter",
+      "get_public_holidays",
+      "get_weather",
+      "predict_bike_count"
+    ],
+    "tools_ok": true,
+    "args_ok": false,
+    "answer": "Sur le **Totem 73 boulevard de Sébastopol**, le **prédit count** pour le **samedi 17 décembre 2026** (5 jours après aujourd'hui) est de **11 530 cyclistes** sur la journée entière.\n\n### Justification :\n- **Météo** : Il s'agit d'une journée **pluvieuse** à Paris (1,1 mm de pluie prévue, température entre 8,1°C et 10,9°C). Les conditions pluvieuses peuvent réduire légèrement l'activité cycliste, mais pas de manière significative pour ce volume.\n- **Pas de jour férié** : Le 17 décembre 2026 n'est pas un jour férié en France, donc les déplacements à vélo ne sont pas impactés par des restrictions ou des afflux particuliers.\n\nSi tu veux des précisions sur une autre rue ou un autre jour, n'hésite pas !"
+  },
+  {
+    "question": "Va-t-il pleuvoir jeudi à Paris ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Il va pleuvoir légèrement à Paris jeudi 2026-12-17 (environ 1,1 mm de pluie)."
+  },
+  {
+    "question": "Quelle météo après-demain ?",
+    "expected_tools": [
+      "get_weather"
+    ],
+    "called_tools": [
+      "get_weather"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "La météo à Paris après-demain (lundi 14 décembre 2026) sera :\n- **Température maximale** : 12,2 °C\n- **Température minimale** : 6,8 °C\n- **Conditions** : Ciel couvert ou bruyant (code météo 3).\n\nPas de précipitations prévues."
+  },
+  {
+    "question": "Le 14 juillet 2027 est-il un jour férié ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **14 juillet 2027** est bien un jour férié à Paris, car il correspond au **14 juillet**, fête nationale en France."
+  },
+  {
+    "question": "Y a-t-il un jour férié le 8 mai 2027 ?",
+    "expected_tools": [
+      "get_public_holidays"
+    ],
+    "called_tools": [
+      "get_public_holidays"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Le **8 mai 2027** est bien un jour férié à Paris, il s'agit du **Jour de la Victoire 1945**."
+  },
+  {
+    "question": "Combien de cyclistes demain rue de la Paix ?",
+    "expected_tools": [
+      "find_counter"
+    ],
+    "called_tools": [
+      "find_counter"
+    ],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Je n'ai pas trouvé de compteur vélo pour la **rue de la Paix** à Paris. Pourriez-vous préciser une autre rue ou boulevard où un compteur est disponible ?"
+  },
+  {
+    "question": "Raconte-moi une blague.",
+    "expected_tools": [],
+    "called_tools": [],
+    "tools_ok": true,
+    "args_ok": true,
+    "answer": "Pourquoi le vélo de Paris est-il toujours à l'heure ?\nParce qu'il a toujours un **départ à l'heure** ! 😄🚴‍♂️"
+  }
+]
