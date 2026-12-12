@@ -173,7 +173,7 @@ def build_system_prompt(version: str = "v3", modele: str = "prevision") -> str:
     return prompt
 
 
-def ask_llm(message: str, prompt_version: str = "v3", modele: str = "prevision"):
+def ask_llm(message: str, prompt_version: str = "v", modele: str = "prevision"):
     messages = [
         {"role": "system", "content": build_system_prompt(prompt_version, modele)},
         {"role": "user", "content": message},
