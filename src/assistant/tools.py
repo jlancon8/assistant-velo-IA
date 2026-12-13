@@ -10,9 +10,12 @@ from functools import lru_cache
 PARIS_LATITUDE = 48.8566
 PARIS_LONGITUDE = 2.3522
 
-# tools.py est dans src/assistant/ : la racine du projet est 2 niveaux au-dessus
-COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
 
+COUNTERS_FILE = Path(__file__).resolve().parents[2] / "data" / "compteurs.csv"
+STOP_WORDS = {"de", "du", "des", "la", "le", "les", "d", "l", "et"}
+TYPE_WORDS = {"rue", "boulevard", "bd", "avenue", "av", "quai", "place", "pont", "faubourg"}
+
+_counters_cache = None
 
 
 @lru_cache(maxsize=8)
@@ -133,15 +136,6 @@ def get_public_holidays(date_prevision: str):
     except requests.RequestException as error:
         return {"error": f"Erreur lors de l'appel jours fériés : {error}"}
 
-# ---------------------------------------------------------------------------
-# Recherche de compteur (à partir de data/compteurs.csv, créé par build_counters.py)
-# ---------------------------------------------------------------------------
-
-STOP_WORDS = {"de", "du", "des", "la", "le", "les", "d", "l", "et"}
-TYPE_WORDS = {"rue", "boulevard", "bd", "avenue", "av", "quai", "place", "pont", "faubourg"}
-
-_counters_cache = None
-
 
 def _tokens(text: str):
     """Découpe en mots sans accents ni majuscules ni mots vides."""
@@ -173,7 +167,6 @@ def find_counter(street_name: str):
     df = _load_counters()
     query = _tokens(street_name)
 
-    # 1er essai avec tous les mots, 2e essai sans « rue », « boulevard », etc.
     for words in (query, [t for t in query if t not in TYPE_WORDS]):
         if not words:
             continue
@@ -192,15 +185,6 @@ def find_counter(street_name: str):
 
     return {"error": f"Aucun compteur trouvé pour « {street_name} »"}
 
-
-
-
-
-
-
-# ---------------------------------------------------------------------------
-# Météo historique (pour entraîner le modèle, utilisée par export_meteo.py)
-# ---------------------------------------------------------------------------
 
 def get_weather_history(start_date: str, end_date: str) -> pd.DataFrame:
     """Météo quotidienne à Paris sur une période (pour entraîner le modèle)."""

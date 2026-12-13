@@ -117,7 +117,7 @@ def build_system_prompt(version: str = "v3", modele: str = "prevision") -> str:
 
     calendrier = "\n".join(
         (
-            f"- {d.isoformat()} : dans {n} jours"   # v4 : pas de nom de jour après 7 jours
+            f"- {d.isoformat()} : dans {n} jours"   
             if version == "v4" and n >= 7
             else f"- {JOURS[d.weekday()]} : {d.isoformat()}{label(n)}"
         )
@@ -201,7 +201,7 @@ def ask_llm(message: str, prompt_version: str = "v", modele: str = "prevision"):
                 name = tool_call.function.name
                 args = dict(tool_call.function.arguments)
                 if name == "predict_bike_count":
-                    args["modele"] = modele   # choisi dans l'interface, pas par le LLM
+                    args["modele"] = modele   
                 function = available_functions.get(name)
                 if function is None:
                     result = {"error": "Outil inconnu"}

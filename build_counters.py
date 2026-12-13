@@ -4,7 +4,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 PREPARED = "data/processed/comptages_prepares.parquet"
-FICHE = "models/compteurs.csv"  # fiche du collègue (lat, lon, niveau_actuel)
+FICHE = "models/compteurs.csv"
 COLS = ["Identifiant du compteur", "Nom du compteur", "Nom du site de comptage"]
 
 
@@ -21,7 +21,7 @@ def read_names(path):
     raise ValueError("colonnes introuvables")
 
 
-# 1. Noms des compteurs depuis les CSV (data/raw/ ou ailleurs dans data/)
+
 frames = []
 for path in sorted(glob.glob("data/**/*donnees-compteurs*", recursive=True)):
     print("Lecture de", path)
@@ -36,7 +36,6 @@ if not frames:
 names = pd.concat(frames).drop_duplicates(subset="Identifiant du compteur")
 names.columns = ["counter_id", "counter_name", "site_name"]
 
-# 2. Compteurs du parquet préparé + période couverte
 table = pq.read_table(PREPARED, columns=["Identifiant du compteur", "date_paris"])
 agg = (
     table.group_by("Identifiant du compteur")
@@ -51,7 +50,7 @@ agg = (
 agg["first_date"] = agg["first_date"].dt.strftime("%Y-%m-%d")
 agg["last_date"] = agg["last_date"].dt.strftime("%Y-%m-%d")
 
-# 3. Jointure : noms + période + niveau actuel (fiche du collègue)
+
 fiche = pd.read_csv(FICHE).rename(columns={"Identifiant du compteur": "counter_id"})
 counters = (
     agg.merge(names, on="counter_id", how="left")
@@ -66,7 +65,7 @@ counters = counters[
     counters["niveau_actuel"].notna() & (counters["first_date"] <= "2024-12-31")
 ]
 
-# Un même sens a parfois deux identifiants (anciens et nouveaux capteurs) :
+# Un même sens a parfois deux identifiants :
 # on garde celui qui compte le plus aujourd'hui.
 counters["site_id"] = counters["counter_id"].str.split("-").str[0]
 counters = (

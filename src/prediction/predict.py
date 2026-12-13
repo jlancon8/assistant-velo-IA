@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = ROOT / "models"
 PREPARED = ROOT / "data" / "processed" / "comptages_prepares.parquet"
 
-# clé -> (fichier du modèle, nom affiché)
+
 MODELES = {
     "prevision": ("xgb_prevision.joblib", "XGBoost sans lags (prévision)"),
     "reference": ("xgb_reference.joblib", "XGBoost avec lags (référence, court terme)"),
 }
 
-# variable du modèle -> clé renvoyée par get_weather
+
 METEO = {
     "temperature_2m_max": "temperature_max",
     "temperature_2m_min": "temperature_min",
@@ -94,7 +94,7 @@ def predict_daily(date_prevision: str, counter_id: str,
         heures = (minuit + pd.to_timedelta(range(24), unit="h")).as_unit(s.index.unit)
         for h in (1, 24, 168):
             X[f"lag_{h}"] = s.reindex(heures - pd.Timedelta(hours=h)).to_numpy()
-        # niveau réel : moyenne sur 28 jours, décalée de 7 jours (comme à l'entraînement)
+        # niveau réel : moyenne sur 28 jours, décalée de 7 jours 
         fenetre = s[(s.index >= minuit - pd.Timedelta(days=34))
                     & (s.index < minuit - pd.Timedelta(days=6))]
         if len(fenetre) >= 14 * 24:
